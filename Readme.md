@@ -98,6 +98,11 @@ Use the Actions version when you want automatic translation in GitHub Actions,
 provider fallback, and hash-based incremental translation. It re-translates
 content when the source Markdown or `promptVersion` changes.
 
+You can protect an individual target translation by adding
+`translationLocked: true` to that file's YAML front matter. The Actions script
+records it as protected and skips translation and file writes until the field
+is removed or set to `false`; the next run then refreshes the target once.
+
 Start here:
 
 [actions/README.md](./actions/README.md)

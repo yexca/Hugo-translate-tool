@@ -53,6 +53,29 @@ Important fields:
 The script uses a hash manifest to skip unchanged source files. A translation is
 generated again when the source Markdown or `promptVersion` changes.
 
+### Protecting a Translation
+
+To keep a manually edited translation from being replaced, add this field to
+the translated file's YAML front matter:
+
+```yaml
+translationLocked: true
+```
+
+Put the marker in the target translation itself. On every run, the script
+detects it before comparing source hashes, records the target as `protected`,
+and skips both the translation request and file write. Protected targets are
+reported in the normal command output. Running `--init-manifest` records those
+targets as `protected` in the manifest as well.
+
+Remove the field or set it to `false` to resume synchronization. The next run
+refreshes that translation once, even if the source hash was recorded while it
+was protected; later runs return to normal hash-based skipping.
+
+The marker is a top-level YAML front matter field and must be exactly `true` or
+`false`. Duplicate or invalid values stop the run with an error so a malformed
+lock cannot silently trigger an overwrite.
+
 Also update the path filters in these workflows if your translation input files
 move away from the default locations:
 
